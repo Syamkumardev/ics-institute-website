@@ -9,7 +9,7 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Contact – ICS Institute of Cellphone Service" },
-      { name: "description", content: "Call, WhatsApp or visit ICS Institute. Phone: 9542108832, 9989069007, 9948441958. Hours: 9 AM – 6:30 PM." },
+      { name: "description", content: "Call, WhatsApp or visit ICS Institute. Phone: 9948441958. Hours: 9 AM – 6:30 PM." },
       { property: "og:title", content: "Contact – ICS" },
       { property: "og:description", content: "Reach ICS Institute by phone, WhatsApp or visit our lab." },
       { property: "og:url", content: "/contact" },
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
 });
 
-const PHONES = ["9542108832", "9989069007", "9948441958"];
+const PHONES = ["9948441958"];
 const MAP_URL = "https://www.google.com/maps/dir/?api=1&destination=16.51166%2C80.62458";
 
 const schema = z.object({
@@ -45,9 +45,26 @@ function ContactPage() {
       toast.error(parsed.error.issues[0]?.message ?? "Please check the form");
       return;
     }
-    // Lead capture (UI only — wire to backend later)
+
+    const msg = `
+Hi ICS Institute
+
+Name: ${parsed.data.name}
+Phone: ${parsed.data.phone}
+Course: ${parsed.data.course}
+
+Message:
+${parsed.data.message || "No message"}
+`;
+
+    const url = `https://wa.me/919948441958?text=${encodeURIComponent(msg)}`;
+
+    window.open(url, "_blank");
+
     setSubmitted(true);
-    toast.success("Thanks! We'll call you back shortly.");
+
+    toast.success("Opening WhatsApp...");
+
     (e.target as HTMLFormElement).reset();
   };
 
@@ -82,7 +99,7 @@ function ContactPage() {
               <ul className="space-y-2">
                 {PHONES.map((p) => (
                   <li key={p}>
-                    <a href={`tel:${p}`} className="block px-4 py-3 rounded-xl bg-accent hover:bg-primary hover:text-primary-foreground transition-colors font-semibold text-foreground">
+                    <a href={`tel:${p}`} className="block text-center md:text-left px-4 py-3 rounded-xl bg-accent hover:bg-primary hover:text-primary-foreground transition-colors font-semibold text-foreground">
                       {p}
                     </a>
                   </li>
@@ -97,7 +114,7 @@ function ContactPage() {
                 </div>
                 <h3 className="font-bold text-foreground">WhatsApp</h3>
               </div>
-              <a href="https://wa.me/919542108832" target="_blank" rel="noreferrer" className="block text-center px-4 py-3 rounded-xl bg-whatsapp text-whatsapp-foreground font-semibold">
+              <a href="https://wa.me/919948441958" target="_blank" rel="noreferrer" className="block text-center px-4 py-3 rounded-xl bg-whatsapp text-whatsapp-foreground font-semibold">
                 Chat with us instantly
               </a>
             </div>
@@ -159,11 +176,25 @@ function ContactPage() {
                       defaultValue=""
                       className="w-full px-4 py-3 rounded-xl bg-background border border-input text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition"
                     >
-                      <option value="" disabled>Select a course</option>
-                      <option value="cellphone">Cellphone Repair Training</option>
-                      <option value="tv">TV Repair Training (Upcoming)</option>
-                      <option value="ac">AC Service Training (Upcoming)</option>
-                      <option value="repair">Repair Service Enquiry</option>
+                      <option value="">
+                        Select a course
+                      </option>
+
+                      <option value="mobile">
+                        Mobile Repair Training
+                      </option>
+
+                      <option value="tv">
+                        TV Repair Training
+                      </option>
+
+                      <option value="ac">
+                        AC Repair Training
+                      </option>
+
+                      <option value="certificate">
+                        Certificate Support
+                      </option>
                     </select>
                   </div>
                   <div>
